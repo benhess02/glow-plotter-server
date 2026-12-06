@@ -38,6 +38,8 @@ def get_plots():
 @app.post("/api/submit")
 def submit_plot():
     try:
+        for name, value in request.headers:
+            print(f"{name}: {value}")
         submission = request.json
         if "X-Forwarded-Access-Token" in request.headers:
             token = request.headers.get("X-Forwarded-Access-Token")
