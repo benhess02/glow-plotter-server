@@ -51,7 +51,7 @@ def submit_plot():
 
         r = requests.post(
             f"{PLOTTER_ADDR}/submit",
-            data = jsonify(submission),
+            data=submission,
             timeout=10,
             proxies=proxies
         )
