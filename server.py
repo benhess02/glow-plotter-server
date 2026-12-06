@@ -38,6 +38,15 @@ def get_plots():
 @app.post("/api/submit")
 def submit_plot():
     try:
+        if "X-Forwarded-Access-Token" in request.headers:
+            token = request.headers.get("X-Forwarded-Access-Token")
+            userinfo_response = requests.get(
+                "https://batchmate.id/oauth/userinfo",
+                headers={"Authorization": f"Bearer {token}"},
+            )
+            userinfo_response.raise_for_status()
+            print(f"USER INFO: {userinfo_response.content}")
+
         r = requests.post(
             f"{PLOTTER_ADDR}/submit",
             data = request.data,
