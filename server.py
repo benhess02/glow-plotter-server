@@ -47,11 +47,11 @@ def submit_plot():
             )
             userinfo_response.raise_for_status()
             claims = userinfo_response.json()
-            submission["author"] = claims.get("given_name") or claims["name"]
+            submission["author"] = claims["name"]
 
         r = requests.post(
             f"{PLOTTER_ADDR}/submit",
-            data=submission,
+            json=submission,
             timeout=10,
             proxies=proxies
         )
