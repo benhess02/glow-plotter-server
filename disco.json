@@ -2,7 +2,9 @@
     "version": "1.0",
     "services": {
         "web": {
-            "port": 8080
-        }
+            "image": "ghcr.io/rc-batchmates/batchmate-auth-proxy:main",
+            "port": 4180
+        },
+        "glow-plotter": {}
     }
 }
