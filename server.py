@@ -38,6 +38,7 @@ def get_plots():
 @app.post("/api/submit")
 def submit_plot():
     try:
+        submission = request.json
         if "X-Forwarded-Access-Token" in request.headers:
             token = request.headers.get("X-Forwarded-Access-Token")
             userinfo_response = requests.get(
@@ -45,11 +46,12 @@ def submit_plot():
                 headers={"Authorization": f"Bearer {token}"},
             )
             userinfo_response.raise_for_status()
-            print(f"USER INFO: {userinfo_response.content}")
+            claims = userinfo_response.json()
+            submission["author"] = claims.get("given_name") or claims["name"]
 
         r = requests.post(
             f"{PLOTTER_ADDR}/submit",
-            data = request.data,
+            data = jsonify(submission),
             timeout=10,
             proxies=proxies
         )
