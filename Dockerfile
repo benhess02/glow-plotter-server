@@ -6,4 +6,6 @@ RUN pip install -r requirements.txt
 
 ADD . /code
 
+CMD ["npm", "install"]
+CMD ["node", "build.js"]
 CMD ["python", "server.py"]
