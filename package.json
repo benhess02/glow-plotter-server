@@ -1,0 +1,24 @@
+{
+  "name": "glow-plotter-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benhess02/glow-plotter-server.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/benhess02/glow-plotter-server/issues"
+  },
+  "homepage": "https://github.com/benhess02/glow-plotter-server#readme",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,23 +1,67 @@
 body {
-    margin: 0px;
-    padding: 0px;
-    border: none;
     background-color: black;
     color: white;
-    font-family: monospace;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 .title {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0px;
-    padding: 0px;
-    font-size: 45px;
+    color: rgb(255, 255, 176);
+    text-shadow: 0px 0px 10px yellow;
+    font-size: 32px;
+    font-weight: bold;
 }
 
-.glowing {
-    color: rgb(255, 255, 122);
-    text-shadow: 0px 0px 0.5em yellow;
+.content {
+    margin: auto;
+    max-width: 1000px;
+    padding: 10px;
+}
+
+.plot {
+    position: relative;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    height: 100px;
+    background-color: rgb(44, 44, 44);
+    border-radius: 10px;
+}
+
+.plot-title {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.plot-subtitle {
+    color: rgb(190, 190, 190);
+}
+
+.plot>a>img {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    max-height: 100px;
+}
+
+.plot-status {
+    display: inline-block;
+    font-weight: bold;
+    margin-top: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 10px;
+}
+
+.plot-status.queued {
+    background-color: blue;
+}
+
+.plot-status.plotting {
+    background-color: orange;
+}
+
+.plot-status.finished {
+    background-color: green;
 }
