@@ -20,5 +20,10 @@
   "homepage": "https://github.com/benhess02/glow-plotter-server#readme",
   "devDependencies": {
     "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "codemirror": "^6.0.2"
   }
 }

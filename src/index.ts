@@ -1,3 +1,8 @@
+import { basicSetup } from "codemirror";
+import { EditorView } from "@codemirror/view";
+import { json } from "@codemirror/lang-json";
+import { oneDarkTheme } from "@codemirror/theme-one-dark";
+
 type PlotStatus = "QUEUED" | "PLOTTING" | "FINISHED";
 
 type Plot = {
@@ -8,7 +13,52 @@ type Plot = {
     time: number
 };
 
+const editorRoot = document.querySelector<HTMLDivElement>("#editor-root")!;
+const submitBtn = document.querySelector<HTMLButtonElement>("#submit-btn")!;
+
 const plotQueueBox = document.querySelector<HTMLDivElement>("#plot-queue")!;
+
+const DEFAULT_PLOT = `{
+	"name": "A Very Cool Plot",
+    "commands": [
+        {
+            "op": "move",
+            "x": -0.5,
+            "y": -0.5,
+            "z": -1
+        },
+        {
+            "op": "set_color",
+            "r": 0,
+            "g": 255,
+            "b": 0
+        },
+        {
+            "op": "move",
+            "x": -0.5,
+            "y": -0.5,
+            "z": 0
+        },
+        {
+            "op": "move",
+            "x": 0.5,
+            "y": -0.5,
+            "z": 0
+        },
+        {
+            "op": "move",
+            "x": 0.5,
+            "y": -0.5,
+            "z": -1
+        },
+        {
+            "op": "move",
+            "x": -0.5,
+            "y": -0.5,
+            "z": -1
+        }
+    ]
+}`;
 
 async function getPlots(): Promise<Plot[]> {
     let res = await fetch(`./api/plots`);
@@ -62,6 +112,29 @@ async function refreshPlotQueue() {
     updatePlotQueueUI(plots);
 }
 
+const view = new EditorView({
+    doc: DEFAULT_PLOT,
+    parent: editorRoot,
+    extensions: [basicSetup, json(), oneDarkTheme]
+})
+
 refreshPlotQueue();
+
+submitBtn.addEventListener("click", (ev) => {
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Sending...";
+
+    fetch("/api/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: view.state.doc.toString()
+    }).finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit";
+        refreshPlotQueue();
+    });
+});
 
 setInterval(() => refreshPlotQueue(), 5000);
