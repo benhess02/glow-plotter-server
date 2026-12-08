@@ -13,10 +13,16 @@ type Plot = {
     time: number
 };
 
+const editorContainer = document.querySelector<HTMLDivElement>("#editor-container")!;
 const editorRoot = document.querySelector<HTMLDivElement>("#editor-root")!;
 const submitBtn = document.querySelector<HTMLButtonElement>("#submit-btn")!;
 
 const plotQueueBox = document.querySelector<HTMLDivElement>("#plot-queue")!;
+
+const horizontalSplitter = document.querySelector<HTMLDivElement>("#horizontal-splitter")!;
+const divider = document.querySelector<HTMLDivElement>(".divider")!;
+
+let isDragging = false;
 
 const DEFAULT_PLOT = `{
 	"name": "A Very Cool Plot",
@@ -138,3 +144,23 @@ submitBtn.addEventListener("click", (ev) => {
 });
 
 setInterval(() => refreshPlotQueue(), 5000);
+
+divider.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    isDragging = true;
+    divider.setPointerCapture(ev.pointerId);
+});
+
+divider.addEventListener("pointerup", (ev) => {
+    if (isDragging) {
+        divider.releasePointerCapture(ev.pointerId);
+        isDragging = false;
+    }
+});
+
+document.addEventListener("pointermove", (ev) => {
+    if (isDragging) {
+        let ratio = (ev.clientX - horizontalSplitter.clientLeft) / horizontalSplitter.clientWidth;
+        editorContainer.style.flexBasis = `${(ratio * 100).toPrecision(3)}%`;
+    }
+});
