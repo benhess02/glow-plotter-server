@@ -23,8 +23,8 @@ body {
     display: inline-block;
     margin: 5px;
     margin-right: 25px;
-    color: rgb(255, 255, 176);
-    text-shadow: 0px 0px 10px yellow;
+    color: rgb(176, 225, 255);
+    text-shadow: 0px 0px 8px rgb(0, 157, 255);
     font-size: 24px;
     font-weight: bold;
 }
