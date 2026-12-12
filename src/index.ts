@@ -37,7 +37,11 @@ const DEFAULT_PLOT = `{
 
 async function getPlots(): Promise<Plot[]> {
     let res = await fetch(`./api/plots`);
-    return <Plot[]>(await res.json());
+    if (res.ok) {
+        return <Plot[]>(await res.json());
+    } else {
+        throw new Error("Plots request returned error");
+    }
 }
 
 function updatePlotQueueUI(plots: Plot[]) {
