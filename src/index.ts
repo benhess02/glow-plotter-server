@@ -3,7 +3,7 @@ import { EditorView } from "@codemirror/view";
 import { json } from "@codemirror/lang-json";
 import { oneDarkTheme } from "@codemirror/theme-one-dark";
 
-type PlotStatus = "QUEUED" | "PLOTTING" | "FINISHED";
+type PlotStatus = "QUEUED" | "PLOTTING" | "FINISHED" | "FAILED";
 
 type Plot = {
     id: string,
@@ -66,7 +66,7 @@ function updatePlotQueueUI(plots: Plot[]) {
         plotBox.appendChild(plotTimeBox);
         plotBox.appendChild(plotStatusBox);
 
-        if (plots[i].status == "FINISHED") {
+        if (plots[i].status == "FINISHED" || plots[i].status == "FAILED") {
             let plotImage = document.createElement("img");
             plotImage.src = `./api/image/${plots[i].id}`;
 
